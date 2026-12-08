@@ -12,7 +12,7 @@ export const profile = {
     en: "Available for projects",
   },
   /** URL pública do site. Troque quando tiver domínio próprio. */
-  siteUrl: "https://rafaelbassan.vercel.app",
+  siteUrl: "https://bassan.site",
 
   role: { pt: "Desenvolvedor de software", en: "Software developer" },
 
