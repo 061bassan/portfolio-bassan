@@ -45,74 +45,63 @@ export interface Project {
  */
 export const projects: Project[] = [
   {
-    id: "automacao-ia-operacao",
+    id: "plataforma-credito-rural",
     year: "2026",
     kind: "private",
     featured: true,
     client: { pt: "operadora de crédito rural", en: "rural credit operator" },
     title: {
-      pt: "Assistente de IA que mantém o CRM em dia sozinho",
-      en: "AI assistant that keeps the CRM up to date on its own",
+      pt: "Plataforma interna de operação",
+      en: "Internal operations platform",
     },
     summary: {
-      pt: "Um servidor MCP em Python que lê WhatsApp, e-mail e ligações gravadas, lança interações e tarefas no CRM e arquiva cada documento na pasta do cliente. Roda três vezes por dia sem ninguém digitar, e qualquer ação pode ser desfeita.",
-      en: "A Python MCP server that reads WhatsApp, e-mail and recorded calls, logs interactions and tasks in the CRM and files every document in the client's folder. It runs three times a day with nobody typing, and any action can be undone.",
+      pt: "Um login para tudo que o time usa no dia: calendário de vencimentos, mapa comercial, inadimplência rural, checklist por cliente e administração.",
+      en: "One login for everything the team uses daily: due-date calendar, sales map, rural default analysis, per-client checklist and admin.",
     },
-    tags: ["Python", "MCP", "Claude", "Whisper (MLX)", "Firestore", "IMAP", "SQLite", "Dropbox", "launchd", "pytest"],
-    image: "/projects/automacao-ia-operacao/cover.webp",
-    gallery: [
-      { src: "/projects/automacao-ia-operacao/a-fazer.webp", alt: { pt: "PDF \"A fazer\" gerado às 7h: resumo do dia, tarefas por cliente e pendências com sugestão de resposta (dados fictícios)", en: "\"To do\" PDF generated at 7am: day summary, tasks per client and pending items with a suggested reply (sample data)" } },
-      { src: "/projects/automacao-ia-operacao/terminal.webp", alt: { pt: "Linha de comando do assistente: saúde das rodadas, novidades do dia e desfazer (dados fictícios)", en: "The assistant's command line: run health, today's news and undo (sample data)" } },
-    ],
+    tags: ["React", "TypeScript", "Vite", "Supabase", "PostgreSQL", "RLS", "Edge Functions", "Playwright"],
+    image: "/projects/plataforma-credito-rural/cover.webp",
     facts: {
-      pt: ["28 ferramentas MCP", "75 testes", "3 rodadas por dia", "Transcrição local com Whisper", "6.470 linhas de Python"],
-      en: ["28 MCP tools", "75 tests", "3 runs a day", "Local Whisper transcription", "6,470 lines of Python"],
+      pt: ["184 commits", "77 migrations, 72 com rollback", "RLS em 100% das tabelas", "10 Edge Functions"],
+      en: ["184 commits", "77 migrations, 72 with rollback", "RLS on 100% of tables", "10 Edge Functions"],
     },
     caseStudy: {
       problem: {
-        pt: "A equipe negocia dívidas rurais com bancos e cooperativas, e o que acontece em cada caso chega por WhatsApp, e-mail e telefone. Tudo isso precisava virar registro no CRM e documento na pasta do cliente. Feito à mão, ficava para depois: o CRM não refletia o dia real e a reunião semanal começava com \"alguém atualizou isso?\".",
-        en: "The team negotiates rural debt with banks and credit unions, and what happens in each case arrives by WhatsApp, e-mail and phone. All of it had to become a CRM record and a document in the client's folder. Done by hand, it got postponed: the CRM didn't reflect the real day and the weekly meeting started with \"did anyone update this?\".",
+        pt: "A operação vivia em planilhas soltas. Saber o que vence hoje ou o que falta de um cliente exigia abrir vários arquivos, sem controle de acesso nem registro de quem mudou o quê.",
+        en: "Operations lived in scattered spreadsheets. Knowing what's due today or what a client is missing meant opening several files, with no access control and no record of who changed what.",
       },
       solution: {
-        pt: "Um servidor MCP local que dá ao Claude ferramentas para ler as fontes (o banco do WhatsApp Desktop, a caixa de e-mail por IMAP e os áudios das ligações, transcritos no próprio Mac) e para escrever no CRM e no Dropbox. Rodadas agendadas às 7h, 12h e 18h30. Às 7h sai um PDF \"A fazer\" com as tarefas de cada pessoa agrupadas por cliente, pendências numeradas com sugestão de resposta e a conferência do que a equipe pediu no grupo interno. Na segunda à noite sai a pauta da reunião, com as negociações paradas por responsável. Um segundo Mac usa o mesmo código em modo consulta, sem lançar nada, e um vigia no launchd avisa por notificação se uma rodada não fechou ou se o WhatsApp parou de receber.",
-        en: "A local MCP server that gives Claude tools to read the sources (the WhatsApp Desktop database, the IMAP inbox and call recordings, transcribed on the Mac itself) and to write to the CRM and Dropbox. Scheduled runs at 7am, noon and 6:30pm. At 7am a \"To do\" PDF comes out with each person's tasks grouped by client, numbered pending items with a suggested reply and a check of what the team asked for in the internal group. On Monday night it produces the meeting agenda, with stalled negotiations per owner. A second Mac runs the same code in read-only mode, and a launchd watchdog sends a notification if a run didn't close or WhatsApp stopped receiving.",
+        pt: "Uma plataforma em React com módulos independentes: calendário alimentado por integração, mapa comercial, inadimplência rural com dados públicos, checklist por cliente e área administrativa com importação revisável e trilha de auditoria. Só entra quem tem e-mail da empresa, conferido no banco.",
+        en: "A React platform with independent modules: an integration-fed calendar, sales map, rural default analysis from public data, per-client checklist and an admin area with reviewable imports and an audit trail. Only company e-mails get in, checked in the database.",
       },
       decisions: [
         {
-          title: { pt: "Tudo pode ser desfeito", en: "Everything can be undone" },
+          title: { pt: "Permissão no banco, não na tela", en: "Permissions in the database, not the screen" },
           text: {
-            pt: "Cada ação vai para um log diário. Desfazer manda a interação para a lixeira do próprio CRM e devolve uma tarefa ao valor anterior só nos campos que ninguém mexeu depois. Documento é copiado, nunca sobrescrito. Automação que escreve no sistema da empresa precisa ser fácil de reverter, senão ninguém confia nela.",
-            en: "Every action goes to a daily log. Undo sends the interaction to the CRM's own trash and restores a task only in the fields nobody touched afterwards. Documents are copied, never overwritten. Automation that writes to the company's system has to be easy to revert, or nobody trusts it.",
+            pt: "Toda tabela nasce com Row Level Security. A tela só esconde o que a pessoa não pode usar; se alguém chamar a API direto, o Postgres recusa do mesmo jeito.",
+            en: "Every table starts with Row Level Security. The screen only hides what the user can't use; if someone calls the API directly, Postgres refuses just the same.",
           },
         },
         {
-          title: { pt: "Id estável: nada se repete", en: "Stable ids: nothing repeats" },
+          title: { pt: "Toda migration com o passo de volta", en: "Every migration with its undo step" },
           text: {
-            pt: "Interação, tarefa e documento têm id derivado da origem, então uma nova tentativa não duplica. Quando o WhatsApp Desktop recriou o banco e renumerou as chaves internas, 774 mensagens foram puladas. Troquei a chave pelo id da própria mensagem, com migração automática e cópia dos ids antigos.",
-            en: "Interactions, tasks and documents get an id derived from their source, so a retry never duplicates. When WhatsApp Desktop rebuilt its database and renumbered internal keys, 774 messages were skipped. I switched the key to the message's own id, with an automatic migration and a backup of the old ids.",
+            pt: "72 das 77 mudanças de esquema têm o script de reversão escrito junto. Quando uma importação deu errado em produção, voltei a versão anterior em minutos.",
+            en: "72 of the 77 schema changes ship with their reversal script. When a data import went wrong in production, I rolled back in minutes.",
           },
         },
         {
-          title: { pt: "Fonte em modo leitura, senha no Keychain", en: "Read-only sources, secrets in the Keychain" },
+          title: { pt: "Dado de cliente fora do repositório", en: "Client data out of the repository" },
           text: {
-            pt: "As fontes abrem em modo somente leitura (o e-mail nem fica marcado como lido). Senhas ficam no Keychain do macOS, nunca em arquivo. O estado tem cópia diária por 30 dias, e um arquivo corrompido trava a rodada com aviso em vez de recomeçar do zero e relançar tudo.",
-            en: "Sources open read-only (e-mail isn't even marked as read). Passwords live in the macOS Keychain, never in a file. State has a daily backup for 30 days, and a corrupted file halts the run with a warning instead of starting over and re-logging everything.",
-          },
-        },
-        {
-          title: { pt: "Regras em texto, não em código", en: "Rules in text, not code" },
-          text: {
-            pt: "O que vira tarefa, quem é o responsável e como reconhecer o cliente de uma conversa ficam em arquivos Markdown que o assistente lê no começo de cada rodada. Mudar uma regra da operação é editar um texto, sem deploy.",
-            en: "What becomes a task, who owns it and how to recognise the client behind a conversation live in Markdown files the assistant reads at the start of every run. Changing an operating rule means editing text, no deploy.",
+            pt: "Planilhas e qualquer arquivo com nome de gente ficam numa pasta ignorada pelo Git. O código pode ser revisado sem expor ninguém.",
+            en: "Spreadsheets and any file with people's names live in a Git-ignored folder. The code can be reviewed without exposing anybody.",
           },
         },
       ],
       result: {
-        pt: "O CRM passou a ser atualizado três vezes por dia sem digitação, os documentos chegam à pasta certa e cada pessoa começa o dia com um PDF do que fazer. 75 testes cobrindo estado, ids, etapas, leads e o vigia.",
-        en: "The CRM is now updated three times a day with no typing, documents land in the right folder and each person starts the day with a PDF of what to do. 75 tests covering state, ids, stages, leads and the watchdog.",
+        pt: "Uma fonte única para o dia a dia, com permissão no banco e histórico de alterações. 184 commits, 32 arquivos de teste que rodam sem rede e auditoria visual automática no desktop e no celular.",
+        en: "A single source for daily work, with database-level permissions and a change history. 184 commits, 32 test files that run offline and an automatic visual audit on desktop and mobile.",
       },
     },
-    diagram: "automation",
+    diagram: "platform",
   },
   {
     id: "landing-pages-arquitetura",
@@ -125,8 +114,8 @@ export const projects: Project[] = [
       en: "Lead-capture landing pages for paid traffic",
     },
     summary: {
-      pt: "Duas páginas de conversão para um escritório de arquitetura entrar nos nichos de escolas e igrejas, feitas junto com a consultoria de marketing e o gestor de tráfego. Quiz que leva as respostas para o WhatsApp, conversão medida no Google Ads e na Meta e publicação no domínio do próprio escritório.",
-      en: "Two conversion pages for an architecture studio entering the school and church niches, built alongside the marketing consultancy and the traffic manager. A quiz that carries the answers into WhatsApp, conversions tracked in Google Ads and Meta, published on the studio's own domain.",
+      pt: "Duas páginas para um escritório de arquitetura anunciar para escolas e igrejas, feitas com a consultoria de marketing e o gestor de tráfego. Quiz que leva as respostas para o WhatsApp e conversão medida no Google Ads e na Meta.",
+      en: "Two pages for an architecture studio to advertise to schools and churches, built with the marketing consultancy and the traffic manager. A quiz that carries the answers into WhatsApp, with conversions tracked in Google Ads and Meta.",
     },
     tags: ["Next.js", "TypeScript", "Tailwind v4", "Google Ads", "Meta Pixel", "d3-geo", "Vercel", "SEO"],
     image: "/projects/landing-pages-arquitetura/cover.webp",
@@ -147,46 +136,46 @@ export const projects: Project[] = [
     },
     caseStudy: {
       problem: {
-        pt: "O escritório queria anunciar para dois nichos que decidem de jeitos diferentes: direção de escola e liderança de igreja. A consultoria de marketing definia a mensagem, e o gestor de tráfego precisava saber exatamente qual botão gerava lead. Quase todo mundo chega pelo celular, vindo de um anúncio pago.",
-        en: "The studio wanted to advertise to two niches that decide differently: school boards and church leadership. The marketing consultancy set the message, and the traffic manager needed to know exactly which button produced a lead. Almost everyone arrives on mobile, from a paid ad.",
+        pt: "O escritório queria anunciar para dois públicos que decidem de jeitos diferentes: direção de escola e liderança de igreja. O gestor de tráfego precisava saber qual botão gerava lead, e quase todo mundo chega pelo celular, vindo de anúncio.",
+        en: "The studio wanted to advertise to two audiences that decide differently: school boards and church leadership. The traffic manager needed to know which button produced a lead, and almost everyone arrives on mobile, from an ad.",
       },
       solution: {
-        pt: "Next.js com o texto inteiro num arquivo de conteúdo, para as rodadas de revisão do cliente (que vinham em PDF anotado) não tocarem no layout. Na página de escolas, um quiz curto (o que precisa, quando quer começar, nome) cujas respostas valem para a página toda: todo botão de WhatsApp leva a mensagem já preenchida. Mapa mundi com dados geográficos reais (d3-geo e topojson) mostra onde o escritório já entregou. A página de igrejas reaproveita a espinha, mas tem visual próprio seguindo o brandbook: serifada, fotos em arco de nave, dourado e uma seção clara.",
-        en: "Next.js with all copy in a content file, so the client's review rounds (which came as annotated PDFs) never touched layout. On the school page, a short quiz (what you need, when you want to start, your name) whose answers apply to the whole page: every WhatsApp button carries a pre-filled message. A world map built from real geographic data (d3-geo and topojson) shows where the studio has delivered. The church page reuses the backbone but has its own look following the brand book: serif type, nave-arched photos, gold and one light section.",
+        pt: "Next.js com todo o texto num arquivo de conteúdo, para as revisões do cliente não mexerem no layout. Na página de escolas, um quiz curto preenche a mensagem de todos os botões de WhatsApp, e um mapa com dados geográficos reais mostra onde o escritório já entregou. A página de igrejas usa a mesma base, com identidade própria seguindo o brandbook.",
+        en: "Next.js with all copy in a content file, so the client's review rounds never touched layout. On the school page, a short quiz pre-fills the message of every WhatsApp button, and a map built from real geographic data shows where the studio has delivered. The church page shares the same base, with its own look following the brand book.",
       },
       decisions: [
         {
           title: { pt: "Clique não é lead", en: "A click is not a lead" },
           text: {
-            pt: "O clique registra um evento comum com a origem do botão. A conversão só dispara numa página /obrigado, uma vez por carregamento, no Google Ads, na Meta e no dataLayer. O gestor de tráfego usa essa URL como destino e otimiza a campanha em cima de dado limpo.",
-            en: "The click logs a regular event with the button's origin. The conversion only fires on a /thank-you page, once per load, in Google Ads, Meta and the dataLayer. The traffic manager uses that URL as the goal and optimises the campaign on clean data.",
+            pt: "O clique registra um evento comum. A conversão só dispara na página de obrigado, uma vez, no Google Ads, na Meta e no dataLayer, e o gestor otimiza a campanha em cima de dado limpo.",
+            en: "A click logs a regular event. The conversion only fires on the thank-you page, once, in Google Ads, Meta and the dataLayer, so the traffic manager optimises on clean data.",
           },
         },
         {
           title: { pt: "Erro no navegador vira log, não tela branca", en: "Browser errors become logs, not blank pages" },
           text: {
-            pt: "Se algo quebra no celular do visitante, a página tenta renderizar de novo. Se não der, mostra o WhatsApp a um toque em vez da tela de erro do Next, e o erro vai para o log da Vercel com página e navegador. Em página paga por clique, tela branca é verba jogada fora.",
-            en: "If something breaks on the visitor's phone, the page retries rendering. If that fails, it shows WhatsApp one tap away instead of Next's error screen, and the error goes to the Vercel log with page and browser. On a pay-per-click page, a blank screen is wasted budget.",
+            pt: "Se algo quebra no celular do visitante, a página tenta de novo e, se não der, mostra o WhatsApp em vez de uma tela de erro. Em página paga por clique, tela branca é verba perdida.",
+            en: "If something breaks on the visitor's phone, the page retries and, failing that, shows WhatsApp instead of an error screen. On a pay-per-click page, a blank screen is wasted budget.",
           },
         },
         {
           title: { pt: "Subdiretório no domínio do cliente", en: "A subdirectory on the client's domain" },
           text: {
-            pt: "A página de escolas roda em /arquitetura-para-escolas dentro do site do escritório, com basePath por variável de ambiente. Canonical, sitemap e prévia de link passam a usar o domínio novo sozinhos, e a troca de DNS mexe só nos registros do site, sem tocar no e-mail.",
-            en: "The school page runs at /arquitetura-para-escolas inside the studio's site, with basePath from an environment variable. Canonical, sitemap and link preview switch to the new domain on their own, and the DNS change only touches the site records, leaving e-mail alone.",
+            pt: "A página de escolas roda em /arquitetura-para-escolas, dentro do site do escritório. Canonical, sitemap e prévia de link se ajustam sozinhos, e a troca de DNS não mexe no e-mail.",
+            en: "The school page runs at /arquitetura-para-escolas, inside the studio's site. Canonical, sitemap and link preview adjust on their own, and the DNS change leaves e-mail alone.",
           },
         },
         {
           title: { pt: "Dado a confirmar fica visível", en: "Unconfirmed data stays visible" },
           text: {
-            pt: "Área, ano de entrega, cidade: o que o cliente ainda não tinha confirmado aparecia na tela como [CONFIRMAR]. Prefiro um marcador feio a um número inventado chegando à produção.",
-            en: "Floor area, delivery year, city: whatever the client hadn't confirmed yet showed on screen as [CONFIRM]. I'd rather an ugly marker than an invented number reaching production.",
+            pt: "O que o cliente ainda não tinha confirmado aparecia na tela como [CONFIRMAR]. Prefiro um marcador feio a um número inventado em produção.",
+            en: "Whatever the client hadn't confirmed yet showed on screen as [CONFIRM]. I'd rather an ugly marker than an invented number in production.",
           },
         },
       ],
       result: {
-        pt: "As duas páginas estão no ar. A de escolas roda no domínio do escritório com Google Ads e Meta Pixel medindo lead por bloco, passou por várias rodadas de ajuste com o cliente e a consultoria e por uma auditoria de responsividade, contraste e SEO antes de ir para o domínio definitivo.",
-        en: "Both pages are live. The school page runs on the studio's domain with Google Ads and Meta Pixel tracking leads per block, went through several adjustment rounds with the client and the consultancy, and through a responsiveness, contrast and SEO audit before moving to the final domain.",
+        pt: "As duas páginas estão no ar. A de escolas roda no domínio do escritório, com Google Ads e Meta Pixel medindo lead por bloco, e passou por rodadas de ajuste e por uma auditoria de responsividade, contraste e SEO.",
+        en: "Both pages are live. The school page runs on the studio's domain, with Google Ads and Meta Pixel tracking leads per block, after several adjustment rounds and a responsiveness, contrast and SEO audit.",
       },
     },
     diagram: "funnel",
@@ -201,8 +190,8 @@ export const projects: Project[] = [
       en: "Real-time finance and sales dashboard",
     },
     summary: {
-      pt: "Caixa, vendas, marketing e visão de diretoria num lugar só. Registrar uma venda muda receita, MRR, CAC e forecast na hora, porque nenhum indicador fica salvo.",
-      en: "Cash, sales, marketing and a board view in one place. Recording a sale changes revenue, MRR, CAC and forecast instantly, because no indicator is stored.",
+      pt: "Caixa, vendas, marketing e visão de diretoria num lugar só. Uma venda nova muda receita, MRR, CAC e forecast na hora, porque nenhum indicador fica salvo.",
+      en: "Cash, sales, marketing and a board view in one place. A new sale changes revenue, MRR, CAC and forecast instantly, because no indicator is stored.",
     },
     tags: ["React", "TypeScript", "Vite", "Tailwind", "Radix UI", "TanStack Query", "IndexedDB", "Vitest"],
     image: "/projects/gestao-financeira-comercial/cover.webp",
@@ -226,35 +215,35 @@ export const projects: Project[] = [
         en: "Cash, sales, marketing budget and board metrics lived in separate spreadsheets. CAC, LTV and runway were worked out by hand and were stale by the next day.",
       },
       solution: {
-        pt: "Um painel com 18 indicadores, funil comercial, fluxo de caixa previsto e realizado, metas, kanban de contas a pagar e relatórios em CSV e PDF. O núcleo de cálculo é puro: recebe lançamentos, devolve números. Controle de acesso por cargo, liberado por um sócio.",
-        en: "A dashboard with 18 indicators, sales funnel, forecast and actual cash flow, goals, an accounts-payable kanban and CSV/PDF reports. The calculation core is pure: entries in, numbers out. Role-based access, unlocked by a partner.",
+        pt: "Um painel com 18 indicadores, funil comercial, fluxo de caixa, metas, contas a pagar e relatórios em CSV e PDF. O núcleo de cálculo é puro: recebe lançamentos e devolve números. Acesso por cargo, liberado por um sócio.",
+        en: "A dashboard with 18 indicators, sales funnel, cash flow, goals, accounts payable and CSV/PDF reports. The calculation core is pure: entries in, numbers out. Role-based access, unlocked by a partner.",
       },
       decisions: [
         {
           title: { pt: "Nenhum indicador é armazenado", en: "No indicator is stored" },
           text: {
-            pt: "Se eu salvasse o CAC calculado, cada venda nova exigiria um job para recalcular, e cedo ou tarde o número salvo ficaria diferente do real. Então tudo deriva dos lançamentos, sempre. O custo é calcular a cada leitura; para o volume de uma agência isso é instantâneo.",
-            en: "If I saved the computed CAC, every new sale would need a job to recompute it, and sooner or later the saved number would drift from the real one. So everything derives from the entries, always. The cost is computing on every read; at an agency's volume that is instant.",
+            pt: "Salvar o CAC exigiria recalcular a cada venda, e cedo ou tarde o número salvo divergiria do real. Então tudo sai dos lançamentos, sempre; no volume de uma agência, o cálculo é instantâneo.",
+            en: "Saving the CAC would mean recomputing it on every sale, and sooner or later the saved number would drift from the real one. So everything derives from the entries, always; at an agency's volume, that's instant.",
           },
         },
         {
           title: { pt: "Fronteira de dados com duas implementações", en: "A data boundary with two implementations" },
           text: {
-            pt: "As telas só conhecem interfaces como Repository e AuthGateway. Existe um provider em IndexedDB (a demo pública, sem backend) e um em Supabase (produção). Trocar um pelo outro não muda nenhum componente. Isso também deixou o domínio testável sem banco.",
-            en: "Screens only know interfaces like Repository and AuthGateway. There's an IndexedDB provider (the public demo, no backend) and a Supabase one (production). Swapping them changes no component. It also made the domain testable without a database.",
+            pt: "As telas só conhecem interfaces como Repository e AuthGateway. Há uma versão em IndexedDB (a demo pública) e outra em Supabase (produção), e trocar uma pela outra não muda nenhum componente.",
+            en: "Screens only know interfaces like Repository and AuthGateway. There's an IndexedDB version (the public demo) and a Supabase one (production), and swapping them changes no component.",
           },
         },
         {
           title: { pt: "Primeiro cadastro vira dono", en: "First sign-up becomes the owner" },
           text: {
-            pt: "Novos usuários pedem um cargo e esperam aprovação de um sócio. Mas o primeiro cadastro de um espaço vazio entra aprovado, senão não existiria ninguém para aprovar o primeiro pedido. Parece detalhe; sem isso a instalação nova travava.",
-            en: "New users request a role and wait for a partner's approval. But the first sign-up in an empty workspace is auto-approved, otherwise nobody would exist to approve the first request. Sounds minor; without it a fresh install was stuck.",
+            pt: "Novos usuários esperam a aprovação de um sócio, mas o primeiro cadastro de um espaço vazio entra aprovado. Sem isso, não haveria ninguém para aprovar o primeiro pedido.",
+            en: "New users wait for a partner's approval, but the first sign-up in an empty workspace is auto-approved. Otherwise nobody would exist to approve the first request.",
           },
         },
       ],
       result: {
-        pt: "Uma demo pública em que qualquer pessoa entra como CEO, troca de cargo, lança vendas e vê os indicadores mudarem. Bundle inicial de ~197 kB gzip, telas carregadas sob demanda, 202 testes passando no repositório.",
-        en: "A public demo where anyone enters as CEO, switches roles, records sales and watches the indicators change. ~197 kB gzip initial bundle, screens loaded on demand, 202 tests passing in the repository.",
+        pt: "Uma demo pública em que qualquer pessoa entra como CEO, lança vendas e vê os indicadores mudarem. ~197 kB no primeiro carregamento, telas sob demanda e 202 testes passando.",
+        en: "A public demo where anyone enters as CEO, records sales and watches the indicators change. ~197 kB initial load, screens on demand and 202 tests passing.",
       },
     },
     diagram: "layers",
@@ -277,62 +266,73 @@ export interface Repository<T> {
     },
   },
   {
-    id: "plataforma-credito-rural",
+    id: "automacao-ia-operacao",
     year: "2026",
     kind: "private",
     client: { pt: "operadora de crédito rural", en: "rural credit operator" },
     title: {
-      pt: "Plataforma interna de operação",
-      en: "Internal operations platform",
+      pt: "Assistente que mantém o CRM em dia",
+      en: "Assistant that keeps the CRM up to date",
     },
     summary: {
-      pt: "Um login para tudo que o time usa no dia: calendário de vencimentos, mapa comercial, leitura de inadimplência rural, checklist por cliente e administração.",
-      en: "One login for everything the team uses daily: due-date calendar, sales map, rural default analysis, per-client checklist and admin.",
+      pt: "Um servidor em Python que lê WhatsApp, e-mail e ligações, lança interações e tarefas no CRM e arquiva documentos na pasta do cliente. Roda três vezes por dia, e qualquer ação pode ser desfeita.",
+      en: "A Python server that reads WhatsApp, e-mail and calls, logs interactions and tasks in the CRM and files documents in the client's folder. It runs three times a day, and any action can be undone.",
     },
-    tags: ["React", "TypeScript", "Vite", "Supabase", "PostgreSQL", "RLS", "Edge Functions", "Playwright"],
-    image: "/projects/plataforma-credito-rural/cover.webp",
+    tags: ["Python", "MCP", "Claude", "Whisper (MLX)", "Firestore", "IMAP", "SQLite", "Dropbox", "launchd", "pytest"],
+    image: "/projects/automacao-ia-operacao/cover.webp",
+    gallery: [
+      { src: "/projects/automacao-ia-operacao/a-fazer.webp", alt: { pt: "PDF \"A fazer\" gerado às 7h: resumo do dia, tarefas por cliente e pendências com sugestão de resposta (dados fictícios)", en: "\"To do\" PDF generated at 7am: day summary, tasks per client and pending items with a suggested reply (sample data)" } },
+      { src: "/projects/automacao-ia-operacao/terminal.webp", alt: { pt: "Linha de comando do assistente: saúde das rodadas, novidades do dia e desfazer (dados fictícios)", en: "The assistant's command line: run health, today's news and undo (sample data)" } },
+    ],
     facts: {
-      pt: ["184 commits", "77 migrations, 72 com rollback", "RLS em 100% das tabelas", "10 Edge Functions"],
-      en: ["184 commits", "77 migrations, 72 with rollback", "RLS on 100% of tables", "10 Edge Functions"],
+      pt: ["28 ferramentas MCP", "75 testes", "3 rodadas por dia", "Transcrição local com Whisper", "6.470 linhas de Python"],
+      en: ["28 MCP tools", "75 tests", "3 runs a day", "Local Whisper transcription", "6,470 lines of Python"],
     },
     caseStudy: {
       problem: {
-        pt: "A operação vivia em planilhas e ferramentas soltas. Saber o que vence hoje, onde está a base ou o que falta de um cliente exigia abrir arquivos diferentes, sem controle de acesso e sem registro de quem mudou o quê.",
-        en: "Operations lived in scattered spreadsheets and tools. Knowing what's due today, where the base is or what's missing for a client meant opening different files, with no access control and no record of who changed what.",
+        pt: "A equipe negocia dívidas rurais, e o que acontece em cada caso chega por WhatsApp, e-mail e telefone. Passar tudo para o CRM à mão ficava para depois, e a reunião semanal começava com \"alguém atualizou isso?\".",
+        en: "The team negotiates rural debt, and what happens in each case arrives by WhatsApp, e-mail and phone. Logging it all in the CRM by hand kept getting postponed, and the weekly meeting started with \"did anyone update this?\".",
       },
       solution: {
-        pt: "Uma plataforma em React com módulos independentes: calendário (só leitura, alimentado por integração), mapa comercial embutido, inadimplência rural com dados públicos, checklist por cliente, caixa de sugestões e área administrativa com importação revisável e trilha de auditoria. Acesso só para e-mails do domínio da empresa, conferido no banco.",
-        en: "A React platform with independent modules: calendar (read-only, fed by an integration), embedded sales map, rural default analysis from public data, per-client checklist, suggestion box and an admin area with reviewable imports and an audit trail. Access only for company-domain e-mails, checked in the database.",
+        pt: "Um servidor MCP local dá ao Claude ferramentas para ler as fontes (WhatsApp Desktop, e-mail por IMAP e ligações transcritas no próprio Mac) e escrever no CRM e no Dropbox. Roda às 7h, 12h e 18h30. Às 7h sai um PDF com as tarefas de cada pessoa por cliente; na segunda à noite, a pauta da reunião. Um vigia avisa se uma rodada falhar.",
+        en: "A local MCP server gives Claude tools to read the sources (WhatsApp Desktop, IMAP e-mail and calls transcribed on the Mac itself) and write to the CRM and Dropbox. It runs at 7am, noon and 6:30pm. At 7am a PDF lists each person's tasks by client; on Monday night, the meeting agenda. A watchdog warns if a run fails.",
       },
       decisions: [
         {
-          title: { pt: "Permissão no banco, não na tela", en: "Permissions in the database, not the screen" },
+          title: { pt: "Tudo pode ser desfeito", en: "Everything can be undone" },
           text: {
-            pt: "Toda tabela nasce com Row Level Security e com a política que barra acesso fora da sessão. A interface só esconde o que a pessoa não pode usar. Se alguém chamar a API direto, o Postgres recusa do mesmo jeito.",
-            en: "Every table starts with Row Level Security and the policy that blocks access outside a session. The UI only hides what the user can't use. If someone calls the API directly, Postgres refuses just the same.",
+            pt: "Cada ação vai para um log diário. Desfazer manda a interação para a lixeira do CRM e restaura só os campos que ninguém mexeu depois. Documento é copiado, nunca sobrescrito.",
+            en: "Every action goes to a daily log. Undo sends the interaction to the CRM's trash and restores only the fields nobody touched afterwards. Documents are copied, never overwritten.",
           },
         },
         {
-          title: { pt: "Toda migration com o passo de volta", en: "Every migration with its undo step" },
+          title: { pt: "Id estável: nada se repete", en: "Stable ids: nothing repeats" },
           text: {
-            pt: "São 77 mudanças de esquema, e 72 delas têm o script de reversão escrito na mesma hora. Quando uma importação de dados deu errado em produção, voltei a versão anterior em minutos, sem improvisar SQL de madrugada.",
-            en: "There are 77 schema changes, and 72 of them ship with the reversal script written at the same time. When a data import went wrong in production, I rolled back in minutes, with no late-night improvised SQL.",
+            pt: "Cada registro tem id derivado da origem, então tentar de novo não duplica. Quando o WhatsApp Desktop renumerou o banco e 774 mensagens foram puladas, troquei a chave pelo id da própria mensagem, com migração automática.",
+            en: "Every record gets an id derived from its source, so a retry never duplicates. When WhatsApp Desktop renumbered its database and 774 messages were skipped, I switched the key to the message's own id, with an automatic migration.",
           },
         },
         {
-          title: { pt: "Dado de cliente fora do repositório", en: "Client data out of the repository" },
+          title: { pt: "Fonte em modo leitura, senha no Keychain", en: "Read-only sources, secrets in the Keychain" },
           text: {
-            pt: "Planilhas, extrações e qualquer arquivo com nome de gente ficam numa pasta ignorada pelo Git. O código pode ser revisado por qualquer pessoa sem expor ninguém.",
-            en: "Spreadsheets, extracts and any file with people's names live in a Git-ignored folder. The code can be reviewed by anyone without exposing anybody.",
+            pt: "As fontes abrem só para leitura (o e-mail nem fica marcado como lido), as senhas ficam no Keychain do macOS e o estado tem cópia diária por 30 dias.",
+            en: "Sources open read-only (e-mail isn't even marked as read), passwords live in the macOS Keychain and state has a daily backup for 30 days.",
+          },
+        },
+        {
+          title: { pt: "Regras em texto, não em código", en: "Rules in text, not code" },
+          text: {
+            pt: "O que vira tarefa e quem é o responsável ficam em arquivos Markdown lidos a cada rodada. Mudar uma regra é editar um texto, sem deploy.",
+            en: "What becomes a task and who owns it live in Markdown files read on every run. Changing a rule means editing text, no deploy.",
           },
         },
       ],
       result: {
-        pt: "O time passou a ter uma fonte única para o dia a dia, com permissão no banco e histórico de alterações. 184 commits até aqui, 32 arquivos de teste que rodam sem rede e uma auditoria visual automática (desktop e celular) depois de cada mudança de CSS.",
-        en: "The team now has a single source for daily work, with database-level permissions and a change history. 184 commits so far, 32 test files that run offline and an automatic visual audit (desktop and mobile) after every CSS change.",
+        pt: "O CRM é atualizado três vezes por dia sem digitação, os documentos chegam à pasta certa e cada pessoa começa o dia com a lista do que fazer. 75 testes cobrem estado, ids, etapas e o vigia.",
+        en: "The CRM is updated three times a day with no typing, documents land in the right folder and each person starts the day with a list of what to do. 75 tests cover state, ids, stages and the watchdog.",
       },
     },
-    diagram: "platform",
+    diagram: "automation",
   },
   {
     id: "mapa-inadimplencia-rural",
@@ -344,8 +344,8 @@ export interface Repository<T> {
       en: "Sales map and rural default analysis",
     },
     summary: {
-      pt: "Mapa do Brasil por estado e município. Cruza a base de leads, clientes e parceiros com dados públicos do Banco Central e do IBGE para mostrar onde vale concentrar esforço comercial.",
-      en: "Map of Brazil by state and municipality. Crosses the leads, clients and partners base with public Central Bank and IBGE data to show where sales effort pays off.",
+      pt: "Mapa do Brasil por estado e município que cruza a base de leads, clientes e parceiros com dados públicos do Banco Central e do IBGE, para mostrar onde vale concentrar o esforço comercial.",
+      en: "A map of Brazil by state and municipality that crosses the leads, clients and partners base with public Central Bank and IBGE data, to show where sales effort pays off.",
     },
     tags: ["JavaScript", "SVG", "Supabase", "PostgreSQL", "Node.js", "Dados públicos"],
     image: "/projects/mapa-inadimplencia-rural/cover.webp",
@@ -355,39 +355,39 @@ export interface Repository<T> {
     },
     caseStudy: {
       problem: {
-        pt: "\"Onde está a nossa base?\" não tinha resposta rápida. As informações estavam em planilhas e infográficos. E a pergunta seguinte, \"onde estão as oportunidades?\", não tinha nem dado para ser respondida.",
-        en: "\"Where is our base?\" had no quick answer. The information sat in spreadsheets and infographics. And the next question, \"where are the opportunities?\", had no data behind it at all.",
+        pt: "\"Onde está a nossa base?\" não tinha resposta rápida, e \"onde estão as oportunidades?\" nem tinha dado para ser respondida.",
+        en: "\"Where is our base?\" had no quick answer, and \"where are the opportunities?\" had no data behind it at all.",
       },
       solution: {
-        pt: "Mapa em SVG gerado no navegador, com zoom por estado e município e quatro visões: todos, leads, clientes e parceiros. Uma aba de inadimplência rural cruza saldo inadimplente mês a mês (microdados do Sicor), crédito contratado, produção agrícola e pecuária (IBGE) e a presença da empresa em cada município. Sai um ranking de oportunidades por percentil.",
-        en: "A browser-rendered SVG map with zoom by state and municipality and four views: all, leads, clients and partners. A rural default tab crosses monthly outstanding default (Sicor microdata), contracted credit, crop and livestock output (IBGE) and the company's presence in each municipality. Out comes a percentile-based opportunity ranking.",
+        pt: "Mapa em SVG com zoom por estado e município e visões de leads, clientes e parceiros. Uma aba cruza inadimplência rural (Sicor), crédito contratado e produção agropecuária (IBGE) com a presença da empresa e gera um ranking de oportunidades.",
+        en: "An SVG map with zoom by state and municipality and views of leads, clients and partners. One tab crosses rural default (Sicor), contracted credit and farm output (IBGE) with the company's presence and builds an opportunity ranking.",
       },
       decisions: [
         {
           title: { pt: "Fluxo não substitui estoque", en: "Flow doesn't replace stock" },
           text: {
-            pt: "Crédito contratado no ano é fluxo; saldo inadimplente é estoque. Dividir um pelo outro dá uma taxa que parece certa e está errada. Mantive os dois separados na tela e no ranking, e a interface avisa quando o Sicor não informa o município.",
-            en: "Credit contracted in a year is a flow; outstanding default is a stock. Dividing one by the other gives a rate that looks right and is wrong. I kept them separate on screen and in the ranking, and the UI warns when Sicor doesn't report the municipality.",
+            pt: "Crédito contratado no ano é fluxo; saldo inadimplente é estoque. Dividir um pelo outro dá uma taxa que parece certa e está errada, então os dois ficam separados na tela e no ranking.",
+            en: "Credit contracted in a year is a flow; outstanding default is a stock. Dividing one by the other gives a rate that looks right and is wrong, so they stay separate on screen and in the ranking.",
           },
         },
         {
           title: { pt: "Município só com código IBGE", en: "Municipalities by IBGE code only" },
           text: {
-            pt: "Nome de cidade duplica e muda de grafia. Cada registro entra conferido contra a lista oficial do IBGE e guarda de onde veio e com que confiança. Valor ausente aparece como ausente, nunca como zero.",
-            en: "City names repeat and change spelling. Every record is checked against the official IBGE list and keeps its source and confidence. A missing value shows as missing, never as zero.",
+            pt: "Nome de cidade se repete e muda de grafia. Cada registro é conferido contra a lista oficial do IBGE e guarda a origem. Valor ausente aparece como ausente, nunca como zero.",
+            en: "City names repeat and change spelling. Every record is checked against the official IBGE list and keeps its source. A missing value shows as missing, never as zero.",
           },
         },
         {
           title: { pt: "Sem framework", en: "No framework" },
           text: {
-            pt: "HTML, CSS e JavaScript puros, sem etapa de build. O mapa precisava abrir rápido em rede ruim e ser embutido na plataforma por iframe. O zoom usa transform CSS para rodar na GPU. Uma biblioteca aqui seria peso sem retorno.",
-            en: "Plain HTML, CSS and JavaScript, no build step. The map had to open fast on a poor connection and be embedded in the platform via iframe. Zoom uses CSS transforms to run on the GPU. A library here would be weight without payoff.",
+            pt: "HTML, CSS e JavaScript puros, sem build. O mapa precisava abrir rápido em rede ruim e entrar na plataforma por iframe; uma biblioteca seria peso sem retorno.",
+            en: "Plain HTML, CSS and JavaScript, no build step. The map had to open fast on a poor connection and fit into the platform via iframe; a library would be weight without payoff.",
           },
         },
       ],
       result: {
-        pt: "A base inteira numa tela, com busca, status de parceiro editável por quem tem permissão e histórico de auditoria. Um retrato de oportunidades que não existia antes, com a cobertura dos dados visível na interface. CSP sem script inline e sem recurso de terceiros.",
-        en: "The whole base on one screen, with search, partner status editable by authorised users and an audit history. A picture of opportunities that didn't exist before, with data coverage visible in the UI. CSP with no inline scripts and no third-party resources.",
+        pt: "A base inteira numa tela, com busca, edição para quem tem permissão e histórico de auditoria. E um retrato de oportunidades que não existia, com a cobertura dos dados visível.",
+        en: "The whole base on one screen, with search, editing for authorised users and an audit history. And a picture of opportunities that didn't exist before, with data coverage visible.",
       },
     },
     diagram: "pipeline",
@@ -402,8 +402,8 @@ export interface Repository<T> {
       en: "Website for a criminal law practice",
     },
     summary: {
-      pt: "Página única para uma advogada criminalista em Brasília: áreas de atuação, como funciona o atendimento, dúvidas e plantão 24 horas pelo WhatsApp. Texto escrito dentro das regras de publicidade da OAB.",
-      en: "A one-page site for a criminal lawyer in Brasília: practice areas, how the first contact works, FAQ and a 24-hour WhatsApp line. Copy written within the Brazilian Bar's advertising rules.",
+      pt: "Página única para uma advogada criminalista em Brasília: áreas de atuação, atendimento, dúvidas e plantão 24 horas pelo WhatsApp, dentro das regras de publicidade da OAB.",
+      en: "A one-page site for a criminal lawyer in Brasília: practice areas, how contact works, FAQ and a 24-hour WhatsApp line, within the Brazilian Bar's advertising rules.",
     },
     tags: ["Next.js 16", "React 19", "TypeScript", "Tailwind v4", "SEO local", "Dados estruturados"],
     image: "/projects/site-advocacia/cover.webp",
@@ -419,32 +419,32 @@ export interface Repository<T> {
     },
     caseStudy: {
       problem: {
-        pt: "Advocacia não pode anunciar como qualquer negócio: o Código de Ética e o Provimento 205/2021 da OAB proíbem promessa de resultado e captação de clientela. Ao mesmo tempo, quem procura uma criminalista quase sempre está numa urgência e precisa achar o contato em segundos.",
-        en: "Law firms can't advertise like any other business: the Bar's Code of Ethics and Provision 205/2021 forbid promising results or soliciting clients. Meanwhile, someone looking for a criminal lawyer is almost always in an emergency and needs the contact in seconds.",
+        pt: "A OAB proíbe promessa de resultado e captação de clientela. Ao mesmo tempo, quem procura uma criminalista quase sempre está com pressa e precisa achar o contato em segundos.",
+        en: "The Bar forbids promising results or soliciting clients. Meanwhile, someone looking for a criminal lawyer is almost always in a hurry and needs the contact in seconds.",
       },
       solution: {
-        pt: "Uma página em Next.js 16 com tema grafite e teal, títulos condensados e a figura da Justiça no topo. Áreas agrupadas por penal e cível, com bloco próprio para prisão em flagrante e plantão, passo a passo do atendimento, dúvidas frequentes e botão de WhatsApp flutuante. Todo o texto num arquivo de dados. Para busca local: dados estruturados, endereço idêntico ao Perfil da Empresa no Google, sitemap e robots.",
-        en: "A Next.js 16 page with a graphite and teal theme, condensed headings and the figure of Justice up top. Areas grouped into criminal and civil, with a dedicated block for arrests in progress and the 24-hour line, a step-by-step of the service, FAQ and a floating WhatsApp button. All copy in one data file. For local search: structured data, an address identical to the Google Business Profile, sitemap and robots.",
+        pt: "Uma página em Next.js 16 com áreas agrupadas por penal e cível, bloco próprio para prisão em flagrante, passo a passo do atendimento, dúvidas frequentes e WhatsApp sempre à mão. Para a busca local: dados estruturados e endereço idêntico ao do Google.",
+        en: "A Next.js 16 page with areas grouped into criminal and civil, a dedicated block for arrests in progress, a step-by-step of the service, FAQ and WhatsApp always at hand. For local search: structured data and an address identical to Google's.",
       },
       decisions: [
         {
           title: { pt: "Conformidade antes de copy", en: "Compliance before copy" },
           text: {
-            pt: "Nenhuma frase promete resultado. A seção de depoimentos existe no código, mas fica oculta até haver relatos reais e autorizados. Um site bonito que rende processo ético no conselho não serve para nada.",
-            en: "No sentence promises an outcome. The testimonials section exists in code but stays hidden until there are real, authorised accounts. A pretty site that triggers a Bar ethics case is worthless.",
+            pt: "Nenhuma frase promete resultado. A seção de depoimentos existe no código, mas fica oculta até haver relatos reais e autorizados.",
+            en: "No sentence promises an outcome. The testimonials section exists in code but stays hidden until there are real, authorised accounts.",
           },
         },
         {
           title: { pt: "Urgência primeiro", en: "Urgency first" },
           text: {
-            pt: "O caminho para o WhatsApp aparece no topo, no botão flutuante, no FAQ e no fim. Prisão em flagrante tem bloco próprio, porque é a busca de quem não pode esperar.",
-            en: "The path to WhatsApp shows up at the top, in the floating button, in the FAQ and at the end. Arrests in progress get their own block, because that's the search of someone who can't wait.",
+            pt: "O WhatsApp aparece no topo, no botão flutuante, nas dúvidas e no fim. Prisão em flagrante tem bloco próprio, porque é a busca de quem não pode esperar.",
+            en: "WhatsApp shows up at the top, in the floating button, in the FAQ and at the end. Arrests in progress get their own block, because that's the search of someone who can't wait.",
           },
         },
       ],
       result: {
-        pt: "No ar no domínio próprio do escritório, com endereço alinhado ao Google para aparecer na busca local. No último ajuste, troquei a revelação das seções por CSS puro e reduzi o desfoque para carregar mais rápido no celular.",
-        en: "Live on the practice's own domain, with the address aligned to Google to show up in local search. In the last pass I moved section reveals to pure CSS and cut back on blur to load faster on mobile.",
+        pt: "No ar no domínio do escritório, com endereço alinhado ao Google para a busca local e animações em CSS puro para carregar rápido no celular.",
+        en: "Live on the practice's own domain, with the address aligned to Google for local search and pure CSS animations to load fast on mobile.",
       },
     },
   },
@@ -458,8 +458,8 @@ export interface Repository<T> {
       en: "Integration-fed due-date calendar",
     },
     summary: {
-      pt: "Calendário de consulta alimentado por um serviço externo via Edge Function. Migração de SQLite para Postgres sem perda e endpoints para agentes de IA.",
-      en: "Read-only calendar fed by an external service through an Edge Function. Lossless SQLite-to-Postgres migration and endpoints for AI agents.",
+      pt: "Calendário de consulta alimentado por um serviço externo, com migração de SQLite para Postgres sem perda de dados.",
+      en: "A read-only calendar fed by an external service, with a lossless SQLite-to-Postgres migration.",
     },
     tags: ["TypeScript", "Supabase Edge Functions", "PostgreSQL", "Python", "MCP"],
     image: "/projects/calendario-integrado/cover.webp",
@@ -469,41 +469,40 @@ export interface Repository<T> {
     },
     caseStudy: {
       problem: {
-        pt: "Os vencimentos eram confirmados por um serviço externo e precisavam chegar ao time de forma confiável. O calendário não podia virar mais um sistema financeiro, e uma data estimada não podia ser tratada como confirmada.",
-        en: "Due dates were confirmed by an external service and had to reach the team reliably. The calendar couldn't become yet another finance system, and an estimated date couldn't be treated as confirmed.",
+        pt: "Os vencimentos vinham de um serviço externo e precisavam chegar ao time de forma confiável, sem que uma data estimada passasse por confirmada.",
+        en: "Due dates came from an external service and had to reach the team reliably, without an estimated date passing as confirmed.",
       },
       solution: {
-        pt: "Uma Edge Function recebe o feed com um segredo próprio, valida o contrato e grava por uma função SQL transacional, com upsert por ID estável e versionamento das datas. Parcelas sem data confirmada ficam numa área separada e nunca viram evento. O cadastro valida o domínio da empresa no servidor. Documentei a integração com agentes via MCP e API.",
-        en: "An Edge Function receives the feed with its own secret, validates the contract and writes through a transactional SQL function, with upsert by stable ID and date versioning. Instalments without a confirmed date sit in a separate area and never become events. Sign-up validates the company domain server-side. I documented the agent integration via MCP and API.",
+        pt: "Uma Edge Function recebe o feed, valida e grava numa transação, sem duplicar registros e com histórico das datas. Parcelas sem data confirmada ficam numa área separada. Também documentei o acesso por API e MCP.",
+        en: "An Edge Function receives the feed, validates it and writes in a transaction, with no duplicates and a history of dates. Instalments without a confirmed date sit in a separate area. I also documented access via API and MCP.",
       },
       decisions: [
         {
           title: { pt: "Um escritor só", en: "A single writer" },
           text: {
-            pt: "O navegador só lê. Quem escreve é a Edge Function, e só ela tem a chave administrativa. Assim não existe caminho para um usuário alterar um vencimento por engano.",
-            en: "The browser only reads. The Edge Function is the only writer, and only it holds the admin key. So there's no path for a user to change a due date by mistake.",
+            pt: "O navegador só lê. Só a Edge Function escreve e tem a chave administrativa, então nenhum usuário altera um vencimento por engano.",
+            en: "The browser only reads. Only the Edge Function writes and holds the admin key, so no user can change a due date by mistake.",
           },
         },
         {
           title: { pt: "Data estimada não é evento", en: "An estimated date is not an event" },
           text: {
-            pt: "Parcela sem data confirmada aparece em \"informações a confirmar\", fora do calendário e dos avisos. Mostrar uma data provável no calendário faria o time agir em cima de um chute.",
-            en: "An instalment without a confirmed date shows under \"to confirm\", outside the calendar and the alerts. Showing a likely date on the calendar would make the team act on a guess.",
+            pt: "Parcela sem data confirmada fica em \"informações a confirmar\", fora do calendário e dos avisos, para o time não agir em cima de um chute.",
+            en: "An instalment without a confirmed date sits under \"to confirm\", outside the calendar and the alerts, so the team never acts on a guess.",
           },
         },
         {
           title: { pt: "Migração com cópia e conferência", en: "Migration with backup and checks" },
           text: {
-            pt: "O script de migração faz uma cópia do SQLite, confere integridade, aplica as migrations, importa sem duplicar IDs e compara contagens antes de liberar. Datas civis viram DATE, instantes viram TIMESTAMPTZ, valores viram NUMERIC sem arredondar.",
-            en: "The migration script backs up the SQLite file, checks integrity, applies the migrations, imports without duplicating IDs and compares counts before going live. Civil dates become DATE, instants become TIMESTAMPTZ, amounts become NUMERIC with no rounding.",
+            pt: "A migração copia o SQLite, confere a integridade, importa sem duplicar IDs e compara as contagens antes de liberar. Valores viram NUMERIC, sem arredondamento.",
+            en: "The migration backs up the SQLite file, checks integrity, imports without duplicating IDs and compares counts before going live. Amounts become NUMERIC, with no rounding.",
           },
         },
       ],
       result: {
-        pt: "Leitura só para membros autenticados, nenhuma data inventada na tela e nenhum segredo gravado em arquivo. O time consulta; o serviço externo escreve.",
-        en: "Reads only for authenticated members, no invented dates on screen and no secret written to disk. The team reads; the external service writes.",
+        pt: "Só membros autenticados leem, nenhuma data inventada aparece na tela e nenhum segredo fica gravado em arquivo.",
+        en: "Only authenticated members can read, no invented date appears on screen and no secret is written to disk.",
       },
     },
   },
 ];
-

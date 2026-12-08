@@ -10,8 +10,8 @@ import type { Locale } from "@/lib/i18n";
 export function Projects({ locale }: { locale: Locale }) {
   const lead =
     locale === "pt"
-      ? "Automação com IA, plataformas internas, painéis e páginas de conversão. Cada um vira um estudo de caso: problema, o que construí, decisões e resultado."
-      : "AI automation, internal platforms, dashboards and conversion pages. Each one becomes a case study: problem, what I built, decisions and outcome.";
+      ? "Plataformas internas, páginas de conversão, painéis e automações, cada um com seu estudo de caso."
+      : "Internal platforms, conversion pages, dashboards and automations, each with its own case study.";
 
   // Destaques ocupam a linha toda; o último também, se sobrar sozinho na grade de 2
   const regular = projects.filter((p) => !p.featured).length;

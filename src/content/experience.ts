@@ -27,8 +27,8 @@ export const experience: ExperienceItem[] = [
     role: { pt: "Estagiário de TI", en: "IT Intern" },
     org: { pt: "AgroEasy", en: "AgroEasy" },
     text: {
-      pt: "Construí as plataformas internas da operação de crédito rural: calendário de vencimentos alimentado por integração, mapa comercial com dados públicos do Banco Central e do IBGE, checklist por cliente e área administrativa, com RLS em todas as tabelas e 77 migrations. Também criei o assistente de IA da operação: um servidor MCP em Python que lê WhatsApp, e-mail e ligações, lança interações e tarefas no CRM, arquiva documentos e gera o \"A fazer\" de cada pessoa às 7h.",
-      en: "Built the rural credit operation's internal platforms: an integration-fed due-date calendar, a sales map with public Central Bank and IBGE data, a per-client checklist and an admin area, with RLS on every table and 77 migrations. I also created the operation's AI assistant: a Python MCP server that reads WhatsApp, e-mail and calls, logs interactions and tasks in the CRM, files documents and produces each person's 7am to-do list.",
+      pt: "Construí as plataformas internas da operação de crédito rural: calendário de vencimentos, mapa comercial com dados públicos, checklist por cliente e área administrativa, com RLS em todas as tabelas. Também automatizei a atualização do CRM a partir de WhatsApp, e-mail e ligações.",
+      en: "Built the rural credit operation's internal platforms: a due-date calendar, a sales map with public data, per-client checklists and an admin area, with RLS on every table. I also automated the CRM updates from WhatsApp, e-mail and calls.",
     },
     tags: ["React", "TypeScript", "Supabase", "PostgreSQL", "Python", "MCP", "Claude"],
   },
@@ -38,8 +38,8 @@ export const experience: ExperienceItem[] = [
     role: { pt: "Desenvolvedor Júnior (PJ)", en: "Junior Developer (contractor)" },
     org: { pt: "Holding In.Pacto", en: "Holding In.Pacto" },
     text: {
-      pt: "Desenvolvi do zero um sistema de reserva de salas inteligentes, da regra de disponibilidade no banco até a interface que as equipes usam para reservar. Criei agentes de IA para automatizar rotinas internas da operação. Em paralelo, cuidei dos sistemas que já estavam em uso: correção de erros, funcionalidades novas e ajustes de desempenho.",
-      en: "Built a smart meeting-room booking system from scratch, from the availability rules in the database to the interface teams use to book. Created AI agents to automate internal routines. Alongside that, I looked after the systems already in use: bug fixes, new features and performance tweaks.",
+      pt: "Desenvolvi do zero um sistema de reserva de salas, da regra de disponibilidade no banco à interface. Também mantive os sistemas em uso, com correções, funcionalidades novas e ajustes de desempenho, e automatizei rotinas internas.",
+      en: "Built a meeting-room booking system from scratch, from the availability rules in the database to the interface. I also maintained the systems in use, with fixes, new features and performance tweaks, and automated internal routines.",
     },
     tags: ["Python", "TypeScript", "Supabase", "PostgreSQL", "Agentes de IA"],
   },
@@ -52,8 +52,8 @@ export const experience: ExperienceItem[] = [
       en: "Clients in culture, marketing, architecture and retail",
     },
     text: {
-      pt: "Para o Sesc, fiquei responsável por totens com IA em que o público tirava fotos ao lado de artistas gerados por IA. Depois vieram duas landing pages de tráfego pago para um escritório de arquitetura, feitas junto com a consultoria de marketing e o gestor de tráfego, um site institucional para advocacia criminal, um painel financeiro e comercial com 18 indicadores e 202 testes e uma página de direcionamento para loja.",
-      en: "For Sesc, a Brazilian cultural institution, I was responsible for AI photo kiosks where visitors took pictures alongside AI-generated artists. Then came two paid-traffic landing pages for an architecture studio, built alongside its marketing consultancy and traffic manager, a website for a criminal law practice, a finance and sales dashboard with 18 indicators and 202 tests, and a link-in-bio page for a retailer.",
+      pt: "Landing pages de tráfego pago para um escritório de arquitetura, um site para advocacia criminal, um painel financeiro com 202 testes e uma página de links para loja. Para o Sesc, cuidei de totens em que o público tirava fotos ao lado de artistas gerados por IA.",
+      en: "Paid-traffic landing pages for an architecture studio, a website for a criminal law practice, a finance dashboard with 202 tests and a link page for a retailer. For Sesc, a Brazilian cultural institution, I ran photo kiosks where visitors posed alongside AI-generated artists.",
     },
     tags: ["Next.js", "React", "Tailwind", "Google Ads", "Meta Pixel", "IA generativa"],
   },
@@ -68,8 +68,8 @@ export const education: EducationItem[] = [
     },
     org: { pt: "CEUB, Centro Universitário de Brasília", en: "CEUB, University Center of Brasília" },
     text: {
-      pt: "Curso em paralelo ao trabalho. As disciplinas são as mesmas frentes dos meus projetos: Desenvolvimento de Interfaces (HTML, CSS, JavaScript) e UX/UI (pesquisa, wireframe e protótipo) viram a tela; Banco de Dados e Engenharia de Requisitos viram o esquema e as regras que moram no Postgres.",
-      en: "Studied alongside work. The coursework maps onto my projects: Interface Development (HTML, CSS, JavaScript) and UX/UI (research, wireframing and prototyping) become the screen; Databases and Requirements Engineering become the schema and the rules that live in Postgres.",
+      pt: "Curso em paralelo ao trabalho. Interfaces e UX/UI viram a tela; Banco de Dados e Engenharia de Requisitos viram o esquema e as regras no Postgres.",
+      en: "Studied alongside work. Interfaces and UX/UI become the screen; Databases and Requirements Engineering become the schema and the rules in Postgres.",
     },
   },
   {
@@ -77,8 +77,8 @@ export const education: EducationItem[] = [
     title: { pt: "Ciências Contábeis", en: "Accounting" },
     org: { pt: "UnB, Universidade de Brasília", en: "UnB, University of Brasília" },
     text: {
-      pt: "Aprovado no vestibular da UnB, cursei três semestres de contabilidade ao mesmo tempo em que já trabalhava com tecnologia. É de lá que vem a base para conversar com o financeiro sobre DRE, fluxo de caixa, contas a pagar e receber e regime de competência. Foi o que usei para desenhar o painel com 18 indicadores: eu entendia o que cada número significava antes de escrever a primeira linha.",
-      en: "Admitted to UnB, I completed three semesters of accounting while already working in tech. That's where the grounding to talk with finance teams about P&L, cash flow, payables, receivables and accrual accounting comes from. It's what I used to design the 18-indicator dashboard: I understood what each number meant before writing the first line.",
+      pt: "Cursei três semestres enquanto já trabalhava com tecnologia. Daí vem a base para conversar com o financeiro sobre DRE, fluxo de caixa e regime de competência, que usei para desenhar o painel de 18 indicadores.",
+      en: "I completed three semesters while already working in tech. That's where my grounding in P&L, cash flow and accrual accounting comes from, which I used to design the 18-indicator dashboard.",
     },
   },
 ];

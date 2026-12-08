@@ -16,7 +16,8 @@ export function LocaleToggle({ locale }: { locale: Locale }) {
       title={ui.nav.localeSwitch[locale]}
       onClick={(e) => {
         e.preventDefault();
-        router.push(`/${other}${window.location.hash}`);
+        // Fica no mesmo ponto da página: a rolagem automática do Next jogava para o fim ou para o topo
+        router.push(`/${other}${window.location.hash}`, { scroll: false });
       }}
       className="font-mono-label text-muted hover:text-text hover:bg-surface-2 inline-flex h-10 items-center gap-1 rounded-full px-3 transition-colors"
     >

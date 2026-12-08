@@ -11,7 +11,6 @@ export function Footer({ locale }: { locale: Locale }) {
         <p>
           © <Year fallback={2026} /> {profile.name}
         </p>
-        <p className="font-mono-label text-faint">{ui.footer.madeIn[locale]}</p>
         <a href="#" className="hover:text-text inline-flex items-center gap-1.5 py-2 transition-colors">
           {ui.footer.backToTop[locale]}
           <ArrowUp className="size-4" aria-hidden />

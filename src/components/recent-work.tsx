@@ -8,9 +8,9 @@ type Status = "inUse" | "live" | "open";
 /** Os trabalhos que aparecem no topo, com o fato mais forte de cada um. */
 const items: { id: string; title: Localized; fact: Localized; status: Status }[] = [
   {
-    id: "automacao-ia-operacao",
-    title: { pt: "Assistente de IA para o CRM", en: "AI assistant for the CRM" },
-    fact: { pt: "3 rodadas por dia · 28 ferramentas MCP", en: "3 runs a day · 28 MCP tools" },
+    id: "plataforma-credito-rural",
+    title: { pt: "Plataforma interna de operação", en: "Internal operations platform" },
+    fact: { pt: "77 migrations · RLS em todas as tabelas", en: "77 migrations · RLS on every table" },
     status: "inUse",
   },
   {
@@ -26,9 +26,9 @@ const items: { id: string; title: Localized; fact: Localized; status: Status }[]
     status: "open",
   },
   {
-    id: "plataforma-credito-rural",
-    title: { pt: "Plataforma interna de operação", en: "Internal operations platform" },
-    fact: { pt: "77 migrations · RLS em todas as tabelas", en: "77 migrations · RLS on every table" },
+    id: "automacao-ia-operacao",
+    title: { pt: "Assistente do CRM", en: "CRM assistant" },
+    fact: { pt: "3 rodadas por dia · 75 testes", en: "3 runs a day · 75 tests" },
     status: "inUse",
   },
 ];

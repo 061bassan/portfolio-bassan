@@ -81,7 +81,6 @@ export const ui = {
     copied: { pt: "Copiado!", en: "Copied!" },
   },
   footer: {
-    madeIn: { pt: "Feito em Brasília", en: "Made in Brasília" },
     backToTop: { pt: "Voltar ao topo", en: "Back to top" },
   },
 } satisfies Record<string, Record<string, Localized>>;
