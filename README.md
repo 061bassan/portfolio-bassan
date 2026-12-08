@@ -1,6 +1,6 @@
-# Portfólio de Rafael Bassan
+# Portfólio Bassan
 
-Site pessoal de portfólio de Rafael Bassan, desenvolvedor de software full stack em Brasília. Mostra plataformas internas, automações com IA e landing pages, cada uma com estudo de caso, diagrama de arquitetura e decisões técnicas.
+Meu site de portfólio. Sou Rafael Bassan, desenvolvedor de software full stack em Brasília, e aqui mostro as plataformas internas, automações com IA e landing pages que construí, cada uma com estudo de caso, diagrama de arquitetura e as decisões técnicas que tomei.
 
 Feito com **Next.js 16 (App Router)**, **React 19**, **TypeScript** e **Tailwind CSS v4**. Não usa biblioteca de animação nem de componentes: tudo o que se move é CSS, e o JavaScript no navegador fica restrito ao que realmente precisa de interação (menu, janelas de estudo de caso, copiar e-mail).
 
@@ -228,4 +228,4 @@ Qualquer hospedagem que rode `next start` também serve.
 
 ## Licença
 
-Código aberto para consulta e estudo. Textos, imagens e a identidade visual são de Rafael Bassan; não reutilize sem autorização.
+O código está aberto para consulta e estudo. Os textos, as imagens e a identidade visual são meus; não reutilize sem autorização.
